@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: lab5-casino
+  labels:
+    app.kubernetes.io/name: casino-simulation
+    app.kubernetes.io/part-of: lab5

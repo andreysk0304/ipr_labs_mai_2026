@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: casino-config
+  namespace: lab5-casino
+  labels:
+    app.kubernetes.io/name: casino-simulation
+data:
+  APP_ENV: "production"
+  LOG_LEVEL: "info"
+  PORT: "8080"
+  DEFAULT_STEPS: "20"
+  DEFAULT_SEED: "42"
