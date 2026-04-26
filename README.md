@@ -1,6 +1,6 @@
-# Лабораторная работа №5. Kubernetes
+# Лабораторные работы 5-7. Ветка lab6
 
-Проект разворачивает приложение из лабораторной №4 в Kubernetes. Исходная CLI-симуляция обёрнута в небольшой HTTP-сервис, чтобы её можно было проверить через `Service`, probes и `curl`.
+Эта ветка закрывает лабораторную №6 поверх результата лабораторной №5. Проект разворачивает приложение из лабораторной №4 в Kubernetes, а для лабораторной №6 добавляет Kustomize, Helm и отдельный каталог инфраструктуры PostgreSQL.
 
 ## Локальная проверка
 
@@ -57,6 +57,51 @@ curl "http://localhost:30080/run?steps=3&seed=42"
 
 ```text
 http://localhost:30080
+```
+
+## Лабораторная №6: Kustomize
+
+Инфраструктура PostgreSQL находится отдельно от приложения:
+
+```bash
+kubectl apply -k infra/postgres/k8s/kustomization/overlays/dev
+kubectl get pods,pvc -n lab6-casino-dev -l app.kubernetes.io/name=postgres
+```
+
+Приложение:
+
+```bash
+kubectl apply -k k8s/kustomization/overlays/dev
+kubectl rollout status deployment/casino-simulation -n lab6-casino-dev
+curl http://localhost:30081/health
+```
+
+В `k8s/kustomization` нет манифестов PostgreSQL; приложение получает `DATABASE_URL` через `Secret`.
+
+## Лабораторная №6: Helm
+
+Инфраструктура:
+
+```bash
+helm upgrade --install casino-postgres ./infra/postgres/k8s/helm/postgres-infra \
+  --namespace lab6-casino-dev --create-namespace \
+  -f ./infra/postgres/k8s/helm/postgres-infra/values-dev.yaml
+```
+
+Приложение:
+
+```bash
+helm upgrade --install casino-app ./k8s/helm/casino-simulation \
+  --namespace lab6-casino-dev --create-namespace \
+  -f ./k8s/helm/casino-simulation/values-dev.yaml
+```
+
+Проверка шаблонов без установки:
+
+```bash
+kubectl kustomize k8s/kustomization/overlays/dev
+helm template casino-app ./k8s/helm/casino-simulation -f ./k8s/helm/casino-simulation/values-dev.yaml
+helm template casino-postgres ./infra/postgres/k8s/helm/postgres-infra -f ./infra/postgres/k8s/helm/postgres-infra/values-dev.yaml
 ```
 
 ## Масштабирование и обновление

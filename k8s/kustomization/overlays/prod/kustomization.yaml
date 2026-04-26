@@ -1,0 +1,12 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: lab6-casino-prod
+
+resources:
+  - namespace.yaml
+  - ../../base
+  - secret.yaml
+
+patches:
+  - path: deployment-prod.patch.yaml

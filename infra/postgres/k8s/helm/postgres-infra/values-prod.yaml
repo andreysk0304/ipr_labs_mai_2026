@@ -1,0 +1,5 @@
+database:
+  password: replace-prod-password-outside-git
+
+persistence:
+  size: 5Gi

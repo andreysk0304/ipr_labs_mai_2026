@@ -1,0 +1,30 @@
+replicaCount: 2
+
+image:
+  repository: casino-simulation
+  tag: "1.0"
+  pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP
+  port: 80
+  nodePort: null
+
+config:
+  appEnv: helm
+  logLevel: info
+  port: "8080"
+  defaultSteps: "20"
+  defaultSeed: "42"
+
+secret:
+  apiKey: ""
+  databaseUrl: ""
+
+resources:
+  requests:
+    cpu: 50m
+    memory: 64Mi
+  limits:
+    cpu: 250m
+    memory: 128Mi

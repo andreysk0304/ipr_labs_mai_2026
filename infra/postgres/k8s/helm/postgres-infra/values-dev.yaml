@@ -1,0 +1,5 @@
+database:
+  password: casino_dev_password
+
+persistence:
+  size: 1Gi

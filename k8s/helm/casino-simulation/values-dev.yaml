@@ -1,0 +1,12 @@
+replicaCount: 2
+
+service:
+  type: NodePort
+  nodePort: 30082
+
+config:
+  appEnv: dev
+
+secret:
+  apiKey: dev-local-key
+  databaseUrl: postgresql://casino:casino_dev_password@postgres.lab6-casino-dev.svc.cluster.local:5432/casino

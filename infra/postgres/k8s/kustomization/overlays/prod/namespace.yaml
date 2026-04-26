@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: lab6-casino-infra
+  labels:
+    app.kubernetes.io/part-of: lab6
+    environment: prod

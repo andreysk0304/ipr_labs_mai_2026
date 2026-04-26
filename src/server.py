@@ -17,6 +17,7 @@ DEFAULT_SEED = os.getenv("DEFAULT_SEED")
 APP_ENV = os.getenv("APP_ENV", "local")
 LOG_LEVEL = os.getenv("LOG_LEVEL", "info")
 API_KEY = os.getenv("API_KEY")
+DATABASE_URL = os.getenv("DATABASE_URL")
 
 simulation_lock = threading.Lock()
 
@@ -56,6 +57,7 @@ class CasinoRequestHandler(BaseHTTPRequestHandler):
                     "log_level": LOG_LEVEL,
                     "hostname": socket.gethostname(),
                     "api_key_configured": bool(API_KEY),
+                    "database_url_configured": bool(DATABASE_URL),
                 },
             )
             return

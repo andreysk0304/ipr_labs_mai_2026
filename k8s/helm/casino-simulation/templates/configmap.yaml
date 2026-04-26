@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "casino-simulation.name" . }}-config
+  labels:
+    {{- include "casino-simulation.labels" . | nindent 4 }}
+data:
+  APP_ENV: {{ .Values.config.appEnv | quote }}
+  LOG_LEVEL: {{ .Values.config.logLevel | quote }}
+  PORT: {{ .Values.config.port | quote }}
+  DEFAULT_STEPS: {{ .Values.config.defaultSteps | quote }}
+  DEFAULT_SEED: {{ .Values.config.defaultSeed | quote }}

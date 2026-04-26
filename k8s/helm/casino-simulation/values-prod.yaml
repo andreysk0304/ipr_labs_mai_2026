@@ -1,0 +1,17 @@
+replicaCount: 3
+
+config:
+  appEnv: prod
+  logLevel: warn
+
+secret:
+  apiKey: replace-prod-key-outside-git
+  databaseUrl: postgresql://casino:replace-prod-password@postgres-0.postgres.lab6-casino-infra.svc.cluster.local:5432/casino
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    cpu: 500m
+    memory: 256Mi
