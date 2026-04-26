@@ -16,6 +16,8 @@ config:
   port: "8080"
   defaultSteps: "20"
   defaultSeed: "42"
+  otelServiceName: casino-simulation
+  otelExporterOtlpEndpoint: ""
 
 secret:
   apiKey: ""

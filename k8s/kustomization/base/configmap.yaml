@@ -10,3 +10,4 @@ data:
   PORT: "8080"
   DEFAULT_STEPS: "20"
   DEFAULT_SEED: "42"
+  OTEL_SERVICE_NAME: "casino-simulation"

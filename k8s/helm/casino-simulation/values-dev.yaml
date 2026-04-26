@@ -6,6 +6,7 @@ service:
 
 config:
   appEnv: dev
+  otelExporterOtlpEndpoint: http://tempo.observability.svc.cluster.local:4318
 
 secret:
   apiKey: dev-local-key

@@ -10,3 +10,5 @@ data:
   PORT: {{ .Values.config.port | quote }}
   DEFAULT_STEPS: {{ .Values.config.defaultSteps | quote }}
   DEFAULT_SEED: {{ .Values.config.defaultSeed | quote }}
+  OTEL_SERVICE_NAME: {{ .Values.config.otelServiceName | quote }}
+  OTEL_EXPORTER_OTLP_ENDPOINT: {{ .Values.config.otelExporterOtlpEndpoint | quote }}

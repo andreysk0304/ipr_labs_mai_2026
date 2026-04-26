@@ -1,6 +1,6 @@
-# Лабораторные работы 5-7. Ветка lab6
+# Лабораторные работы 5-7. Ветка lab7
 
-Эта ветка закрывает лабораторную №6 поверх результата лабораторной №5. Проект разворачивает приложение из лабораторной №4 в Kubernetes, а для лабораторной №6 добавляет Kustomize, Helm и отдельный каталог инфраструктуры PostgreSQL.
+Эта ветка закрывает лабораторную №7 поверх результатов лабораторных №5-6. Проект разворачивает приложение из лабораторной №4 в Kubernetes, содержит Kustomize/Helm и отдельный каталог инфраструктуры PostgreSQL, а также добавляет observability: `/metrics`, Prometheus, Grafana и Tempo.
 
 ## Локальная проверка
 
@@ -8,6 +8,7 @@
 python -m src.server
 curl http://localhost:8080/health
 curl "http://localhost:8080/run?steps=3&seed=42"
+curl http://localhost:8080/metrics
 ```
 
 ## Сборка Docker-образа
@@ -124,3 +125,39 @@ kubectl rollout undo deployment/casino-simulation -n lab5-casino
 - `ingress.yaml` - Ingress, требует установленный Ingress Controller.
 
 Применять их стоит отдельно после настройки соответствующей инфраструктуры.
+
+## Лабораторная №7: Observability
+
+Локальный стек наблюдаемости лежит в `observability/`:
+
+```bash
+OTEL_EXPORTER_OTLP_ENDPOINT=http://localhost:14318 \
+OTEL_SERVICE_NAME=casino-simulation \
+python -m src.server
+
+cd observability
+docker compose up -d
+```
+
+После запросов:
+
+```bash
+curl "http://localhost:8080/run?steps=5&seed=42"
+curl http://localhost:8080/metrics
+```
+
+Проверки:
+
+- Prometheus: `http://localhost:19090`, target `casino-simulation-local` должен быть `UP`.
+- Grafana: `http://localhost:13001`, логин `admin`, пароль `admin`, dashboard `Casino Simulation Lab7`.
+- Tempo: Grafana Explore -> datasource `Tempo`, после запросов к API должны появляться traces.
+
+Kubernetes-часть observability:
+
+```bash
+kubectl apply -f observability/k8s/namespace.yaml
+kubectl apply -f observability/k8s/tempo.yaml
+kubectl apply -f observability/k8s/servicemonitor.yaml
+```
+
+Helm values для `kube-prometheus-stack` находятся в `observability/k8s/kube-prometheus-stack-values.yaml`.

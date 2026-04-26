@@ -10,3 +10,4 @@ resources:
 
 patches:
   - path: service-nodeport.patch.yaml
+  - path: configmap-observability.patch.yaml
