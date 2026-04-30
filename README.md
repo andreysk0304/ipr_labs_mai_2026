@@ -152,6 +152,14 @@ curl http://localhost:8080/metrics
 - Grafana: `http://localhost:13001`, логин `admin`, пароль `admin`, dashboard `Casino Simulation Lab7`.
 - Tempo: Grafana Explore -> datasource `Tempo`, после запросов к API должны появляться traces.
 
+Скриншоты проверки:
+
+![Prometheus targets](docs/screenshots/lab7/prometheus-targets.png)
+
+![Grafana dashboard](docs/screenshots/lab7/grafana-dashboard.png)
+
+![Tempo trace](docs/screenshots/lab7/tempo-trace.png)
+
 Kubernetes-часть observability:
 
 ```bash

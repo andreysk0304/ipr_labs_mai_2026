@@ -52,8 +52,16 @@ kubectl apply -k k8s/kustomization/overlays/dev
 
 ## Скриншоты для отчёта
 
-Сохраните результаты проверки в `docs/screenshots/lab7/`:
+Результаты проверки сохранены в `docs/screenshots/lab7/`:
 
-- `prometheus-targets.png` - Targets с job приложения в статусе UP.
-- `grafana-dashboard.png` - дашборд Casino Simulation Lab7.
-- `tempo-trace.png` - Explore -> Tempo с trace после запроса `/run`.
+Prometheus Targets с job приложения в статусе UP:
+
+![Prometheus targets](../docs/screenshots/lab7/prometheus-targets.png)
+
+Дашборд Casino Simulation Lab7 в Grafana:
+
+![Grafana dashboard](../docs/screenshots/lab7/grafana-dashboard.png)
+
+Grafana Explore -> Tempo с trace после запроса `/run`:
+
+![Tempo trace](../docs/screenshots/lab7/tempo-trace.png)
